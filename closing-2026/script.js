@@ -1,7 +1,10 @@
 // MABUKTUAKS // CLOSING 2026
-// Interactive Motion, Preloader, Archive Filter & 2027 Lock-In
+// Lenis Smooth Inertia Scroll + GSAP ScrollTrigger Scrub + Velocity Marquee
+
+let lenisInstance = null;
 
 document.addEventListener("DOMContentLoaded", () => {
+  initSmoothScroll();
   initPreloader();
   initHeaderScroll();
   initMobileMenu();
@@ -10,6 +13,66 @@ document.addEventListener("DOMContentLoaded", () => {
   initLightbox();
   initLockIn2027();
 });
+
+/* --------------------------------------------------------------------------
+   0. Lenis Smooth Inertia Scroll (Synced with GSAP ScrollTrigger)
+   -------------------------------------------------------------------------- */
+function initSmoothScroll() {
+  if (window.Lenis) {
+    lenisInstance = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 1.05,
+      touchMultiplier: 1.5,
+    });
+
+    if (window.ScrollTrigger) {
+      lenisInstance.on("scroll", ScrollTrigger.update);
+    }
+
+    if (window.gsap) {
+      gsap.ticker.add((time) => {
+        lenisInstance.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = (time) => {
+        lenisInstance.raf(time);
+        requestAnimationFrame(raf);
+      };
+      requestAnimationFrame(raf);
+    }
+
+    // Smooth anchor navigation via Lenis
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        const targetId = anchor.getAttribute("href");
+        if (!targetId || targetId === "#") return;
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          lenisInstance.scrollTo(targetEl, { offset: -20 });
+        }
+      });
+    });
+  } else {
+    // Fallback if Lenis CDN unavailable
+    document.documentElement.style.scrollBehavior = "smooth";
+  }
+
+  // Live Scroll Progress Bar
+  const progressBar = document.getElementById("scrollProgressBar");
+  if (progressBar) {
+    const updateProgress = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min((window.scrollY / maxScroll) * 100, 100) : 0;
+      progressBar.style.width = `${pct}%`;
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
+}
 
 /* --------------------------------------------------------------------------
    1. Preloader + GSAP Entry
@@ -23,7 +86,7 @@ function initPreloader() {
 
   let progress = 0;
   const timer = setInterval(() => {
-    progress = Math.min(progress + Math.floor(Math.random() * 18) + 10, 100);
+    progress = Math.min(progress + Math.floor(Math.random() * 18) + 12, 100);
     if (bar) bar.style.width = `${progress}%`;
     if (count) count.textContent = String(progress).padStart(2, "0");
 
@@ -34,7 +97,7 @@ function initPreloader() {
           yPercent: -100,
           duration: 0.75,
           ease: "power4.inOut",
-          delay: 0.15,
+          delay: 0.12,
           onComplete: () => {
             preloader.style.display = "none";
             initGsapScrollAnimations();
@@ -44,11 +107,11 @@ function initPreloader() {
         preloader.style.display = "none";
       }
     }
-  }, 45);
+  }, 40);
 }
 
 /* --------------------------------------------------------------------------
-   2. GSAP Scroll & Hero Motion (Runs only if GSAP loaded)
+   2. GSAP Scroll-Scrubbed ("Ngikut") Motion & Parallax
    -------------------------------------------------------------------------- */
 function initGsapScrollAnimations() {
   if (!window.gsap) return;
@@ -57,77 +120,167 @@ function initGsapScrollAnimations() {
     gsap.registerPlugin(ScrollTrigger);
   }
 
-  // Hero entrance
+  // Initial Hero Entrance
   gsap.from(".hero-kicker, .hero-title .line, .hero-lead, .hero-actions", {
     y: 36,
     opacity: 0,
     duration: 0.8,
-    stagger: 0.1,
+    stagger: 0.09,
     ease: "power3.out",
   });
 
   gsap.from(".portrait-card", {
-    y: 40,
+    y: 44,
     opacity: 0,
     duration: 0.9,
     ease: "power3.out",
-    delay: 0.2,
+    delay: 0.18,
   });
 
-  // Animate SVG track path
+  if (!window.ScrollTrigger) return;
+
+  // A. Hero Depth Parallax (Scrubbed to scroll)
+  gsap.to(".hero-copy", {
+    yPercent: -12,
+    opacity: 0.25,
+    ease: "none",
+    scrollTrigger: {
+      trigger: ".hero",
+      start: "top top",
+      end: "bottom top",
+      scrub: 1,
+    },
+  });
+
+  gsap.to("#heroPortrait", {
+    yPercent: -18,
+    scale: 0.95,
+    rotate: -1.5,
+    ease: "none",
+    scrollTrigger: {
+      trigger: ".hero",
+      start: "top top",
+      end: "bottom top",
+      scrub: 1,
+    },
+  });
+
+  // B. SVG Circuit Track Path draws continuously with scroll
   const trackPath = document.getElementById("heroTrackPath");
   if (trackPath) {
     const length = trackPath.getTotalLength();
     trackPath.style.strokeDasharray = length;
-    trackPath.style.strokeDashoffset = length;
+    trackPath.style.strokeDashoffset = length * 0.72;
+
     gsap.to(trackPath, {
       strokeDashoffset: 0,
-      duration: 1.8,
-      ease: "power2.out",
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".hero",
+        start: "top top",
+        end: "bottom top",
+        scrub: 0.8,
+      },
     });
   }
 
-  // Scroll-triggered reveals
-  if (window.ScrollTrigger) {
-    gsap.from(".telemetry-item", {
-      y: 28,
-      opacity: 0,
-      duration: 0.65,
-      stagger: 0.08,
-      ease: "power2.out",
+  // C. Marquee Velocity Boost (reacts to scroll speed & direction)
+  const marqueeTrack = document.querySelector(".marquee-track");
+  if (marqueeTrack) {
+    gsap.to(marqueeTrack, {
+      xPercent: -15,
+      ease: "none",
       scrollTrigger: {
-        trigger: ".telemetry-grid",
-        start: "top 85%",
-        once: true,
+        trigger: "body",
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.6,
       },
     });
+  }
 
-    gsap.from(".milestone-card", {
-      y: 36,
-      opacity: 0,
-      duration: 0.7,
-      stagger: 0.12,
-      ease: "power2.out",
+  // D. Telemetry Items Scrubbed Stagger
+  gsap.from(".telemetry-item", {
+    y: 45,
+    opacity: 0,
+    scale: 0.96,
+    stagger: 0.08,
+    ease: "power2.out",
+    scrollTrigger: {
+      trigger: ".telemetry-grid",
+      start: "top 92%",
+      end: "top 58%",
+      scrub: 1,
+    },
+  });
+
+  // E. Milestone Cards Scrubbed Depth
+  gsap.utils.toArray(".milestone-card").forEach((card, index) => {
+    const offset = index % 2 === 0 ? 55 : 85;
+    gsap.from(card, {
+      y: offset,
+      opacity: 0.15,
+      ease: "none",
       scrollTrigger: {
-        trigger: ".milestones-grid",
-        start: "top 82%",
-        once: true,
+        trigger: card,
+        start: "top 95%",
+        end: "top 62%",
+        scrub: 1,
       },
     });
+  });
 
-    gsap.from(".offtrack-card", {
-      y: 36,
-      opacity: 0,
-      duration: 0.7,
-      stagger: 0.12,
-      ease: "power2.out",
+  // F. Visual Archive Inner Image/Video Parallax (Lando Norris signature)
+  gsap.utils.toArray(".archive-item").forEach((item) => {
+    const media = item.querySelector("img, video");
+    if (!media) return;
+
+    gsap.fromTo(
+      media,
+      { yPercent: -6 },
+      {
+        yPercent: 6,
+        ease: "none",
+        scrollTrigger: {
+          trigger: item,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+        },
+      }
+    );
+  });
+
+  // G. Off-Track Cards Staggered Scrub
+  gsap.utils.toArray(".offtrack-card").forEach((card, idx) => {
+    gsap.from(card, {
+      y: 50 + idx * 20,
+      opacity: 0.2,
+      ease: "none",
       scrollTrigger: {
         trigger: ".offtrack-grid",
-        start: "top 82%",
-        once: true,
+        start: "top 92%",
+        end: "top 50%",
+        scrub: 1,
       },
     });
-  }
+  });
+
+  // H. 2027 Manifesto Scale-In Scrub
+  gsap.from(".manifesto-box", {
+    scale: 0.92,
+    y: 40,
+    opacity: 0.35,
+    ease: "none",
+    scrollTrigger: {
+      trigger: ".manifesto",
+      start: "top 92%",
+      end: "center 65%",
+      scrub: 1,
+    },
+  });
+
+  ScrollTrigger.refresh();
 }
 
 /* --------------------------------------------------------------------------
@@ -214,6 +367,10 @@ function initArchiveFilter() {
         const show = filter === "all" || cat === filter;
         item.classList.toggle("is-hidden", !show);
       });
+
+      if (window.ScrollTrigger) {
+        ScrollTrigger.refresh();
+      }
     });
   });
 }
@@ -236,6 +393,7 @@ function initLightbox() {
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
     if (media) media.innerHTML = "";
+    if (lenisInstance) lenisInstance.start();
   };
 
   document.querySelectorAll(".archive-item").forEach((item) => {
@@ -277,6 +435,7 @@ function initLightbox() {
       if (desc) desc.textContent = itemDesc;
       if (tag) tag.textContent = `${itemCat} // 2026`;
 
+      if (lenisInstance) lenisInstance.stop();
       lightbox.classList.add("open");
       lightbox.setAttribute("aria-hidden", "false");
     });
