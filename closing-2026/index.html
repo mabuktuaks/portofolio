@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MABUKTUAKS — Closing 2026</title>
+  <meta
+    name="description"
+    content="MABUKTUAKS 2026 Year-End Wrap: Sidang Akhir, Malang 2 Minggu, Internship, Wisuda. Off-track: Gym, Beer & Chill. 2027: Big 4 or it's just big me."
+  />
+
+  <!-- Fonts: Editorial Serif + Geometric Sans + Mono Telemetry -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Custom Cursor (Desktop) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel">VIEW</span>
+  </div>
+
+  <!-- Preloader Curtain -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-top">
+        <span class="mono-tag">MT // 2026 WRAP</span>
+        <span class="mono-tag">SEASON FINALE</span>
+      </div>
+      <div class="preloader-center">
+        <div class="preloader-name">MABUKTUAKS</div>
+        <div class="preloader-bar-wrap">
+          <div class="preloader-bar" id="preloaderBar"></div>
+        </div>
+      </div>
+      <div class="preloader-bottom">
+        <span class="mono-tag">LOADING TELEMETRY</span>
+        <span class="preloader-count" id="preloaderCount">00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="brand" data-cursor="TOP">
+        <span class="brand-badge">MT</span>
+        <span class="brand-text">
+          <strong>MABUKTUAKS</strong>
+          <small>SEASON 2026</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#on-track" data-cursor="GO"><span>01</span> On-Track</a>
+        <a href="#archive" data-cursor="GO"><span>02</span> Archive</a>
+        <a href="#off-track" data-cursor="GO"><span>03</span> Off-Track</a>
+        <a href="#manifesto" class="nav-pill" data-cursor="2027">2027 Vision</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#on-track"><span>01</span> On-Track / 2026 Highlights</a>
+      <a href="#archive"><span>02</span> 2026 Visual Archive</a>
+      <a href="#off-track"><span>03</span> Off-Track / Gym, Beer &amp; Chill</a>
+      <a href="#manifesto"><span>04</span> 2027 / Big 4 or Big Me</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+
+      <!-- Animated SVG Signature / Track Line -->
+      <svg class="hero-track-svg" viewBox="0 0 1200 500" fill="none" aria-hidden="true">
+        <path
+          id="heroTrackPath"
+          d="M-40 380 C 180 380, 220 120, 460 140 C 700 160, 680 390, 920 330 C 1080 290, 1140 120, 1260 140"
+          stroke="#86BC25"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <div class="container hero-container">
+        <div class="hero-meta">
+          <span class="pill-accent">
+            <span class="pulse-dot"></span>
+            CLOSING 2026 // EDITION
+          </span>
+          <span class="mono-tag">MALANG &bull; JAKARTA &bull; 2026</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">OFFICIAL YEAR-END WRAP</p>
+            <h1 class="hero-title">
+              <span class="line">MABUKTUAKS<span class="accent-dot">.</span></span>
+              <span class="line serif-italic hero-subline">Closing 2026</span>
+            </h1>
+            <p class="hero-lead">
+              Satu tahun penuh milestone: dari <strong>sidang akhir</strong>, kabur sebentar ke
+              <strong>Malang 2 minggu</strong>, tembus <strong>internship</strong>, sampai resmi
+              <strong>wisuda</strong>. Di luar trek? Tetap <em>gym, beer, and chill</em>.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#on-track" class="btn-primary" data-cursor="EXPLORE">
+                <span>Lihat Rekap 2026</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M7 17L17 7M17 7H8M17 7V16" />
+                </svg>
+              </a>
+              <a href="#manifesto" class="btn-ghost" data-cursor="2027">Target 2027</a>
+            </div>
+          </div>
+
+          <!-- Interactive Dual-Pose Portrait Frame -->
+          <div class="hero-visual">
+            <div class="portrait-card" id="heroPortrait" data-cursor="HOVER">
+              <div class="portrait-frame">
+                <!-- Primary Photo (taruh file hero-1.jpg di folder assets/) -->
+                <img
+                  src="assets/hero-1.jpg"
+                  alt="Mabuktuaks Portrait 2026"
+                  class="portrait-img primary-img"
+                  onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');"
+                />
+                <!-- Secondary Hover Photo (taruh file hero-2.jpg di folder assets/) -->
+                <img
+                  src="assets/hero-2.jpg"
+                  alt="Mabuktuaks Off-Track Mode"
+                  class="portrait-img secondary-img"
+                  onerror="this.style.display='none';"
+                />
+
+                <!-- Stylish Fallback Artwork when photo not yet uploaded -->
+                <div class="portrait-fallback">
+                  <div class="fallback-monogram">MT<span>26</span></div>
+                  <p class="fallback-hint">
+                    Taruh foto kamu di<br /><code>closing-2026/assets/hero-1.jpg</code><br />
+                    &amp; <code>hero-2.jpg</code> untuk efek swap
+                  </p>
+                </div>
+
+                <div class="portrait-overlay">
+                  <span class="mono-tag">DRIVER // 2026</span>
+                  <span class="accent-tag">SOLID RUN</span>
+                </div>
+              </div>
+
+              <div class="portrait-caption">
+                <div>
+                  <span class="caption-label">CURRENT STATUS</span>
+                  <strong>GRADUATED &amp; LOCKED IN</strong>
+                </div>
+                <span class="caption-year">2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE TICKER -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span>SIDANG AKHIR</span><span class="dot">&bull;</span>
+        <span>MALANG 2 WEEKS</span><span class="dot">&bull;</span>
+        <span>INTERNSHIP</span><span class="dot">&bull;</span>
+        <span>WISUDA 2026</span><span class="dot">&bull;</span>
+        <span>NGEGYM</span><span class="dot">&bull;</span>
+        <span>NGEBEER</span><span class="dot">&bull;</span>
+        <span>NGE-CHILL</span><span class="dot">&bull;</span>
+        <span>BIG 4 OR IT'S JUST BIG ME</span><span class="dot">&bull;</span>
+        <span>SIDANG AKHIR</span><span class="dot">&bull;</span>
+        <span>MALANG 2 WEEKS</span><span class="dot">&bull;</span>
+        <span>INTERNSHIP</span><span class="dot">&bull;</span>
+        <span>WISUDA 2026</span><span class="dot">&bull;</span>
+        <span>NGEGYM</span><span class="dot">&bull;</span>
+        <span>NGEBEER</span><span class="dot">&bull;</span>
+        <span>NGE-CHILL</span><span class="dot">&bull;</span>
+        <span>BIG 4 OR IT'S JUST BIG ME</span><span class="dot">&bull;</span>
+      </div>
+    </div>
+
+    <!-- 01. ON-TRACK SECTION (2026 MILESTONES & TELEMETRY) -->
+    <section class="on-track" id="on-track">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-index">01 // ON-TRACK 2026</span>
+            <h2 class="section-title">
+              Four Major <span class="serif-italic">Checkpoints</span>
+            </h2>
+          </div>
+          <p class="section-desc">
+            Rekap perjalanan utama sepanjang 2026. Bukan tahun yang santai, tapi setiap tikungan berhasil dilewati dengan bersih.
+          </p>
+        </div>
+
+        <!-- Big Telemetry Numbers -->
+        <div class="telemetry-grid">
+          <div class="telemetry-item">
+            <span class="telemetry-num" data-target="4">04</span>
+            <span class="telemetry-label">Major Milestones</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-num" data-target="14">14</span>
+            <span class="telemetry-label">Days Escape in Malang</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-num" data-target="1">01</span>
+            <span class="telemetry-label">Degree &amp; Internship</span>
+          </div>
+          <div class="telemetry-item highlight">
+            <span class="telemetry-num">2027</span>
+            <span class="telemetry-label">Big 4 or Big Me</span>
+          </div>
+        </div>
+
+        <!-- 4 Milestone Cards -->
+        <div class="milestones-grid">
+          <article class="milestone-card" data-cursor="01">
+            <div class="milestone-top">
+              <span class="milestone-num">01</span>
+              <span class="milestone-tag">ACADEMIC CLUTCH</span>
+            </div>
+            <h3>Sidang Akhir</h3>
+            <p>
+              Babak penentuan setelah revisi panjang dan begadang. Masuk ruang sidang bawa persiapan penuh, keluar bawa kelegaan.
+            </p>
+            <div class="milestone-foot">
+              <span>STATUS: PASSED</span>
+              <span class="accent-check">&#10003;</span>
+            </div>
+          </article>
+
+          <article class="milestone-card" data-cursor="02">
+            <div class="milestone-top">
+              <span class="milestone-num">02</span>
+              <span class="milestone-tag">PIT STOP &amp; RESET</span>
+            </div>
+            <h3>Perjalanan ke Malang 2 Minggu</h3>
+            <p>
+              Dua minggu penuh di Malang untuk tarik napas, ganti suasana, jalan tanpa buru-buru, dan isi ulang energi sebelum masuk fase kerja.
+            </p>
+            <div class="milestone-foot">
+              <span>DURATION: 14 DAYS</span>
+              <span class="accent-check">&#10003;</span>
+            </div>
+          </article>
+
+          <article class="milestone-card" data-cursor="03">
+            <div class="milestone-top">
+              <span class="milestone-num">03</span>
+              <span class="milestone-tag">CAREER ENTRY</span>
+            </div>
+            <h3>Dapat Intern</h3>
+            <p>
+              Langkah pertama masuk arena profesional yang sesungguhnya. Belajar ritme kerja, eksekusi nyata, dan membangun fondasi menuju 2027.
+            </p>
+            <div class="milestone-foot">
+              <span>STATUS: UNLOCKED</span>
+              <span class="accent-check">&#10003;</span>
+            </div>
+          </article>
+
+          <article class="milestone-card" data-cursor="04">
+            <div class="milestone-top">
+              <span class="milestone-num">04</span>
+              <span class="milestone-tag">SEASON FINALE</span>
+            </div>
+            <h3>Wisuda 2026</h3>
+            <p>
+              Toga resmi terpasang. Penutup manis dari seluruh perjalanan kuliah, sekaligus garis start baru untuk target yang lebih besar.
+            </p>
+            <div class="milestone-foot">
+              <span>STATUS: GRADUATED</span>
+              <span class="accent-check">&#10003;</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. VISUAL ARCHIVE (LANDO HELMET ARCHIVE STYLE) -->
+    <section class="archive" id="archive">
+      <div class="container">
+        <div class="section-head archive-head">
+          <div>
+            <span class="section-index">02 // VISUAL ARCHIVE</span>
+            <h2 class="section-title">
+              Moments <span class="serif-italic">Archive</span>
+            </h2>
+          </div>
+
+          <div class="archive-filters" role="tablist" aria-label="Filter galeri">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="on-track">On-Track</button>
+            <button class="filter-btn" data-filter="off-track">Off-Track</button>
+          </div>
+        </div>
+
+        <div class="archive-grid" id="archiveGrid">
+          <figure class="archive-item tall" data-category="on-track" data-title="Sidang Akhir" data-desc="Hari penentuan paling menegangkan di 2026." data-cursor="OPEN">
+            <img src="assets/archive-sidang.jpg" alt="Sidang Akhir 2026" onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');" />
+            <div class="archive-fallback"><span>01</span><strong>SIDANG AKHIR</strong><small>assets/archive-sidang.jpg</small></div>
+            <figcaption>
+              <span class="mono-tag">ON-TRACK // 01</span>
+              <strong>Sidang Akhir</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="archive-item" data-category="on-track" data-title="Malang 2 Minggu" data-desc="14 hari reset pikiran di udara dingin Malang." data-cursor="OPEN">
+            <img src="assets/archive-malang.jpg" alt="Perjalanan ke Malang 2 Minggu" onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');" />
+            <div class="archive-fallback"><span>02</span><strong>MALANG 14D</strong><small>assets/archive-malang.jpg</small></div>
+            <figcaption>
+              <span class="mono-tag">ON-TRACK // 02</span>
+              <strong>Malang 2 Minggu</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="archive-item" data-category="on-track" data-title="Internship" data-desc="Masuk pit lane dunia kerja profesional." data-cursor="OPEN">
+            <img src="assets/archive-intern.jpg" alt="Dapat Intern 2026" onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');" />
+            <div class="archive-fallback"><span>03</span><strong>INTERNSHIP</strong><small>assets/archive-intern.jpg</small></div>
+            <figcaption>
+              <span class="mono-tag">ON-TRACK // 03</span>
+              <strong>Dapat Intern</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="archive-item wide" data-category="on-track" data-title="Wisuda 2026" data-desc="Resmi lulus dan menutup chapter kuliah." data-cursor="OPEN">
+            <img src="assets/archive-wisuda.jpg" alt="Wisuda 2026" onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');" />
+            <div class="archive-fallback"><span>04</span><strong>WISUDA 2026</strong><small>assets/archive-wisuda.jpg</small></div>
+            <figcaption>
+              <span class="mono-tag">ON-TRACK // 04</span>
+              <strong>Wisuda</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="archive-item" data-category="off-track" data-title="Gym Session" data-desc="Angkat beban biar badan dan kepala tetap waras." data-cursor="OPEN">
+            <img src="assets/offtrack-gym.jpg" alt="Ngegym" onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');" />
+            <div class="archive-fallback"><span>05</span><strong>NGEGYM</strong><small>assets/offtrack-gym.jpg</small></div>
+            <figcaption>
+              <span class="mono-tag">OFF-TRACK // 05</span>
+              <strong>Ngegym</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="archive-item" data-category="off-track" data-title="Beer &amp; Boys" data-desc="Gelas dingin dan obrolan panjang bareng lingkaran terdekat." data-cursor="OPEN">
+            <img src="assets/offtrack-beer.jpg" alt="Ngebeer bareng teman" onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');" />
+            <div class="archive-fallback"><span>06</span><strong>BEER &amp; BOYS</strong><small>assets/offtrack-beer.jpg</small></div>
+            <figcaption>
+              <span class="mono-tag">OFF-TRACK // 06</span>
+              <strong>Ngebeer</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="archive-item" data-category="off-track" data-title="Nge-Chill Mode" data-desc="Reset di rumah, main game, dan santai tanpa buru-buru." data-cursor="OPEN">
+            <img src="assets/offtrack-chill.jpg" alt="Nge-chill di rumah" onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');" />
+            <div class="archive-fallback"><span>07</span><strong>NGE-CHILL</strong><small>assets/offtrack-chill.jpg</small></div>
+            <figcaption>
+              <span class="mono-tag">OFF-TRACK // 07</span>
+              <strong>Nge-Chill</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="archive-item" data-category="on-track" data-title="Malang Street Mirror" data-desc="Cermin jalanan &amp; malam santai selama 2 minggu di Malang." data-cursor="OPEN">
+            <img src="assets/archive-malang-2.jpg" alt="Malang street mirror" onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');" />
+            <div class="archive-fallback"><span>08</span><strong>MALANG NIGHT</strong><small>assets/archive-malang-2.jpg</small></div>
+            <figcaption>
+              <span class="mono-tag">ON-TRACK // 08</span>
+              <strong>Malang Nights</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="archive-item" data-category="off-track" data-title="2026 Motion Reel" data-desc="Cuplikan video momen 2026." data-cursor="PLAY">
+            <video src="assets/gallery/video-01.mp4" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;"></video>
+            <figcaption>
+              <span class="mono-tag">REEL // 09</span>
+              <strong>2026 Reel #1</strong>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. OFF-TRACK SECTION (CONTRAST LIGHT EDITORIAL) -->
+    <section class="off-track" id="off-track">
+      <div class="container">
+        <div class="section-head light-head">
+          <div>
+            <span class="section-index dark-index">03 // OFF-TRACK LIFESTYLE</span>
+            <h2 class="section-title dark-title">
+              When the Laptop <span class="serif-italic">Closes</span>
+            </h2>
+          </div>
+          <p class="section-desc dark-desc">
+            Keseimbangan itu wajib. Di luar target karir dan pencapaian, tiga ritual ini yang menjaga ritme sepanjang 2026.
+          </p>
+        </div>
+
+        <div class="offtrack-grid">
+          <article class="offtrack-card" data-cursor="GYM">
+            <div class="offtrack-num">01</div>
+            <div class="offtrack-body">
+              <span class="offtrack-kicker">DISCIPLINE &amp; IRON</span>
+              <h3>Ngegym</h3>
+              <p>
+                Tempat buang stres paling jujur. Konsisten latihan, kejar progres beban, dan jaga stamina biar siap ngegas terus.
+              </p>
+            </div>
+            <div class="offtrack-footer">
+              <span>ROUTINE</span>
+              <span>HEAVY SETS</span>
+            </div>
+          </article>
+
+          <article class="offtrack-card" data-cursor="BEER">
+            <div class="offtrack-num">02</div>
+            <div class="offtrack-body">
+              <span class="offtrack-kicker">TOAST &amp; STORIES</span>
+              <h3>Ngebeer</h3>
+              <p>
+                Rayakan kemenangan kecil maupun besar bareng lingkaran terdekat. Gelas dingin, obrolan panjang, tanpa agenda kaku.
+              </p>
+            </div>
+            <div class="offtrack-footer">
+              <span>SOCIAL</span>
+              <span>COLD POURS</span>
+            </div>
+          </article>
+
+          <article class="offtrack-card" data-cursor="CHILL">
+            <div class="offtrack-num">03</div>
+            <div class="offtrack-body">
+              <span class="offtrack-kicker">RECHARGE MODE</span>
+              <h3>Nge-Chill</h3>
+              <p>
+                Tahu kapan harus melambat. Musik, waktu santai, dan ruang tenang supaya 2027 dimulai dengan kepala yang jernih.
+              </p>
+            </div>
+            <div class="offtrack-footer">
+              <span>RECOVERY</span>
+              <span>ZERO RUSH</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. 2027 MANIFESTO & CLOSING -->
+    <section class="manifesto" id="manifesto">
+      <div class="container">
+        <div class="manifesto-box">
+          <span class="pill-accent">04 // 2026 CLOSING STATEMENT</span>
+
+          <blockquote class="manifesto-quote">
+            &ldquo;Solid run this year.<br />
+            <span class="serif-italic">2027 will be better.</span>&rdquo;
+          </blockquote>
+
+          <p class="manifesto-sub">
+            Target berikutnya jelas: <strong>semoga 2027 bisa keterima di Big 4</strong> &mdash;
+            <span class="accent-underline">atau it&rsquo;s just big me.</span>
+          </p>
+
+          <div class="manifesto-actions">
+            <button class="btn-primary" id="lockInBtn" data-cursor="LOCK IN">
+              <span>Lock In 2027</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </button>
+            <span class="lock-status" id="lockStatus">READY FOR NEXT SEASON</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-badge">MT</span>
+        <div>
+          <strong>MABUKTUAKS</strong>
+          <p>Closing 2026 &mdash; Built for the next lap.</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://www.instagram.com/mabuktuaks/" target="_blank" rel="noopener noreferrer" data-cursor="IG">Instagram @mabuktuaks</a>
+        <a href="https://x.com/mabuktuaks" target="_blank" rel="noopener noreferrer" data-cursor="X">X @mabuktuaks</a>
+        <a href="https://www.threads.net/@mabuktuaks" target="_blank" rel="noopener noreferrer" data-cursor="THREADS">Threads @mabuktuaks</a>
+        <a href="#hero" data-cursor="TOP">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Archive -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-backdrop" id="lightboxClose"></div>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+      <button class="lightbox-x" id="lightboxX" aria-label="Tutup">&times;</button>
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <div class="lightbox-info">
+        <span class="mono-tag" id="lightboxTag">2026 ARCHIVE</span>
+        <h3 id="lightboxTitle">Title</h3>
+        <p id="lightboxDesc">Description</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP & ScrollTrigger (with graceful fallback if offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
